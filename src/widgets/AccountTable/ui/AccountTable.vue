@@ -88,7 +88,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import {
     Button,
     Column,
@@ -132,7 +132,6 @@ function addRow() {
 
 const onCellEditComplete = (event: DataTableCellEditCompleteEvent) => {
     const { data, newValue, field } = event
-    console.log(data, newValue, field)
     const newData = structuredClone(data)
     if (field === 'tags') {
         newData.tags = parseTags(newValue)
@@ -147,8 +146,6 @@ const onCellEditComplete = (event: DataTableCellEditCompleteEvent) => {
         accountStore.editAccount(newData)
     }
 }
-
-watch(errors, () => console.log(errors))
 </script>
 
 <style scoped>
